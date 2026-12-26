@@ -79,19 +79,9 @@ function EventModal({ event, onClose, onRegister }) {
 function App() {
   const [showStudentDashboard, setShowStudentDashboard] = useState(false)
   // Dark mode state
-const [darkMode, setDarkMode] = useState(() => {
-  if (showStudentDashboard) {
-  return (
-    <StudentDashboard
-      savedCount={saved.length}
-      registeredCount={registered.length}
-      onBack={() => setShowStudentDashboard(false)}
-    />
-  )
-}
-  return localStorage.getItem('theme') === 'dark'
-  
-})
+  const [darkMode, setDarkMode] = useState(() => {
+  return localStorage.getItem('theme') === 'dark';
+});
 
 // Apply theme whenever darkMode changes
 useEffect(() => {
@@ -129,9 +119,19 @@ function toggleTheme() {
   function goTo(id) { setMobileMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }
   function submitHost(e) { e.preventDefault(); setHostSubmitted(true) }
 
+  // Show Student Dashboard when the button is clicked
+if (showStudentDashboard) {
   return (
-    
-    <div className="site-shell">
+    <StudentDashboard
+      savedCount={saved.length}
+      registeredCount={registered.length}
+      onBack={() => setShowStudentDashboard(false)}
+    />
+  );
+}
+
+return (
+  <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" onClick={() => goTo('top')} aria-label="CampusLoop home"><span className="brand-mark"><span /><span /><span /></span><span>SLIET<span className="brand-light">GATHERIFY</span><small>Together we can,Make a difference</small> </span></a>
         <nav className={`desktop-nav ${mobileMenu ? 'nav-open' : ''}`}>
