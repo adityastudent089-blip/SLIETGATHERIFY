@@ -1,40 +1,155 @@
 import React from 'react'
 import './StudentDashboard.css'
 
-function StudentDashboard({ savedCount = 0, registeredCount = 0, onBack }) {
+function StudentDashboard({
+  savedCount = 0,
+  registeredCount = 0,
+  onBack
+}) {
   return (
     <div className="student-dashboard">
 
-      <header className="dashboard-header">
-        <h1>Student Dashboard</h1>
-        <button onClick={onBack}>Back to Home</button>
+      {/* Dashboard Header */}
+      <header className="student-dashboard-header">
+
+        <a className="dashboard-brand" href="#dashboard">
+          <span className="dashboard-brand-mark">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+
+          <span>
+            SLIET<span className="dashboard-brand-light">GATHERIFY</span>
+            <small>TOGETHER WE CAN, MAKE A DIFFERENCE</small>
+          </span>
+        </a>
+
+        <button
+          className="dashboard-back-button"
+          onClick={onBack}
+        >
+          ← Back to Home
+        </button>
+
       </header>
 
-      <section className="dashboard-welcome">
-        <h2>Welcome Back, Student! 👋</h2>
-        <p>Manage your campus activities in one place.</p>
-      </section>
+      <main className="dashboard-container">
 
-      <section className="dashboard-stats">
+        {/* Welcome Section */}
+        <section className="dashboard-welcome">
 
-        <div className="stat-card">
-          <h3>Registered Events</h3>
-          <h2>{registeredCount}</h2>
-        </div>
+          <div>
+            <span className="dashboard-eyebrow">
+              STUDENT SPACE
+            </span>
 
-        <div className="stat-card">
-          <h3>Favourite Events</h3>
-          <h2>{savedCount}</h2>
-        </div>
+            <h1>
+              Welcome Back, Student!
+              <span> 👋</span>
+            </h1>
 
-      </section>
+            <p>
+              Your campus life, all in one place.
+              Keep track of your favourite events and registrations.
+            </p>
+          </div>
 
-      <section className="dashboard-profile">
-        <h2>My Profile</h2>
-        <p><strong>Name:</strong> Student</p>
-        <p><strong>Role:</strong> Student</p>
-        <p><strong>Platform:</strong> SLIETGATHERIFY</p>
-      </section>
+          <div className="dashboard-welcome-decoration">
+            ✦
+          </div>
+
+        </section>
+
+        {/* Dashboard Stats */}
+        <section className="dashboard-section">
+
+          <div className="dashboard-section-heading">
+            <div>
+              <span className="dashboard-eyebrow">
+                YOUR ACTIVITY
+              </span>
+
+              <h2>Dashboard Overview.</h2>
+            </div>
+          </div>
+
+          <div className="dashboard-stats">
+
+            <div className="dashboard-stat-card registered-card">
+
+              <div className="stat-card-top">
+                <span>REGISTERED EVENTS</span>
+                <span className="stat-icon">↗</span>
+              </div>
+
+              <h3>{registeredCount}</h3>
+
+              <p>Events you've registered interest in.</p>
+
+            </div>
+
+            <div className="dashboard-stat-card favourite-card">
+
+              <div className="stat-card-top">
+                <span>FAVOURITE EVENTS</span>
+                <span className="stat-icon">♡</span>
+              </div>
+
+              <h3>{savedCount}</h3>
+
+              <p>Events you've saved for later.</p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* Profile Section */}
+        <section className="dashboard-profile">
+
+          <div className="profile-heading">
+            <div>
+              <span className="dashboard-eyebrow">
+                ACCOUNT INFORMATION
+              </span>
+
+              <h2>My Profile.</h2>
+            </div>
+
+            <div className="profile-avatar">
+              S
+            </div>
+          </div>
+
+          <div className="profile-details">
+
+            <div className="profile-detail-item">
+              <span>FULL NAME</span>
+              <strong>Student</strong>
+            </div>
+
+            <div className="profile-detail-item">
+              <span>ROLE</span>
+              <strong>Student</strong>
+            </div>
+
+            <div className="profile-detail-item">
+              <span>PLATFORM</span>
+              <strong>SLIETGATHERIFY</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+        <footer className="dashboard-footer">
+          <p>Made by students, for students.</p>
+          <span>SLIETGATHERIFY © 2026</span>
+        </footer>
+
+      </main>
 
     </div>
   )

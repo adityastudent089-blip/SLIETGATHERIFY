@@ -1,102 +1,520 @@
+/* =====================================
+   STUDENT DASHBOARD
+===================================== */
+
 .student-dashboard {
   min-height: 100vh;
-  padding: 40px;
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--paper, #f8f7f3);
+  color: var(--ink, #20241f);
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-.dashboard-header {
+
+/* =====================================
+   HEADER
+===================================== */
+
+.student-dashboard-header {
+  min-height: 82px;
+  padding: 0 max(32px, calc((100vw - 1180px) / 2));
+
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 35px;
+  justify-content: space-between;
+
+  background: var(--paper, #f8f7f3);
+  border-bottom: 1px solid var(--line, #e4e2d9);
 }
 
-.dashboard-header h1 {
-  font-size: 28px;
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-decoration: none;
+  color: var(--ink, #20241f);
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.dashboard-brand-light {
+  font-weight: 500;
+}
+
+.dashboard-brand small {
+  display: block;
+  margin-top: 5px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+  letter-spacing: 1.2px;
   font-weight: 700;
+
+  color: var(--muted, #77796f);
 }
 
-.dashboard-header button {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 8px;
-  background: #2563eb;
+.dashboard-brand-mark {
+  width: 28px;
+  height: 28px;
+
+  border: 2px solid var(--ink, #20241f);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  transform: rotate(-25deg);
+}
+
+.dashboard-brand-mark span {
+  width: 3px;
+  display: block;
+  background: var(--ink, #20241f);
+  border-radius: 3px;
+}
+
+.dashboard-brand-mark span:nth-child(1) {
+  height: 8px;
+}
+
+.dashboard-brand-mark span:nth-child(2) {
+  height: 15px;
+}
+
+.dashboard-brand-mark span:nth-child(3) {
+  height: 10px;
+}
+
+
+/* Back Button */
+
+.dashboard-back-button {
+  min-height: 39px;
+  padding: 0 15px;
+
+  border: 1px solid var(--line, #e4e2d9);
+  border-radius: 3px;
+
+  background: transparent;
+  color: var(--ink, #20241f);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: all 0.2s ease;
+}
+
+.dashboard-back-button:hover {
+  background: var(--ink, #20241f);
   color: white;
-  cursor: pointer;
-  font-weight: 600;
+  transform: translateY(-2px);
 }
 
-.dashboard-header button:hover {
-  background: #1d4ed8;
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.dashboard-container {
+  width: min(1180px, calc(100% - 64px));
+  margin: auto;
+  padding-top: 55px;
+  padding-bottom: 35px;
 }
+
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
 
 .dashboard-welcome {
-  background: #2563eb;
-  color: white;
-  padding: 30px;
-  border-radius: 14px;
-  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+
+  min-height: 220px;
+  padding: 42px 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--lime, #3887f6);
+  border-radius: 3px;
+
+  margin-bottom: 65px;
 }
 
-.dashboard-welcome h2 {
-  font-size: 24px;
-  margin-bottom: 8px;
+.dashboard-eyebrow {
+  display: block;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+
+  margin-bottom: 13px;
+  opacity: 0.7;
 }
+
+.dashboard-welcome h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(29px, 4vw, 43px);
+  letter-spacing: -2px;
+  line-height: 1.15;
+
+  margin: 0 0 12px;
+}
+
+.dashboard-welcome p {
+  max-width: 470px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.dashboard-welcome-decoration {
+  font-size: 130px;
+  line-height: 1;
+  opacity: 0.18;
+  transform: rotate(15deg);
+}
+
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.dashboard-section {
+  margin-bottom: 55px;
+}
+
+.dashboard-section-heading {
+  margin-bottom: 25px;
+}
+
+.dashboard-section-heading h2,
+.profile-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 35px;
+  letter-spacing: -1.8px;
+  margin: 0;
+}
+
+.dashboard-section-heading .dashboard-eyebrow,
+.profile-heading .dashboard-eyebrow {
+  color: var(--muted, #77796f);
+}
+
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
 
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-bottom: 30px;
+  gap: 22px;
 }
 
-.stat-card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
+.dashboard-stat-card {
+  padding: 27px;
+
+  background: var(--paper, #f8f7f3);
+  border: 1px solid var(--line, #e4e2d9);
+  border-radius: 3px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.stat-card h3 {
-  font-size: 16px;
-  color: #64748b;
-  margin-bottom: 12px;
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #25271d0b;
 }
 
-.stat-card h2 {
-  font-size: 32px;
-  color: #2563eb;
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+
+  color: var(--muted, #77796f);
 }
+
+.stat-icon {
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--lime, #3887f6);
+  color: var(--ink, #20241f);
+
+  border-radius: 50%;
+  font-size: 19px;
+}
+
+.dashboard-stat-card h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 48px;
+  letter-spacing: -2px;
+
+  margin: 22px 0 5px;
+}
+
+.dashboard-stat-card p {
+  font-size: 11px;
+  color: var(--muted, #77796f);
+  margin: 0;
+}
+
+
+/* =====================================
+   PROFILE SECTION
+===================================== */
 
 .dashboard-profile {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  padding: 30px;
+
+  background: var(--paper, #f8f7f3);
+  border: 1px solid var(--line, #e4e2d9);
+  border-radius: 3px;
 }
 
-.dashboard-profile h2 {
-  margin-bottom: 20px;
+.profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--line, #e4e2d9);
 }
 
-.dashboard-profile p {
-  margin-bottom: 12px;
-  color: #475569;
+.profile-avatar {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--coral, #f6613c);
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
 }
 
-@media (max-width: 600px) {
-  .student-dashboard {
-    padding: 20px;
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  padding-top: 25px;
+}
+
+.profile-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-detail-item span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--muted, #77796f);
+}
+
+.profile-detail-item strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 55px;
+  padding-top: 22px;
+
+  border-top: 1px solid var(--line, #e4e2d9);
+}
+
+.dashboard-footer p,
+.dashboard-footer span {
+  font-size: 9px;
+  color: var(--muted, #77796f);
+}
+
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+:root[data-theme="dark"] .student-dashboard {
+  background: #0b1120;
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .student-dashboard-header {
+  background: #111827;
+  border-color: #263449;
+}
+
+:root[data-theme="dark"] .dashboard-brand {
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .dashboard-brand-mark {
+  border-color: #f8fafc;
+}
+
+:root[data-theme="dark"] .dashboard-brand-mark span {
+  background: #f8fafc;
+}
+
+:root[data-theme="dark"] .dashboard-back-button {
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+:root[data-theme="dark"] .dashboard-back-button:hover {
+  background: #3887f6;
+  color: white;
+}
+
+:root[data-theme="dark"] .dashboard-welcome {
+  color: #111827;
+}
+
+:root[data-theme="dark"] .dashboard-stat-card,
+:root[data-theme="dark"] .dashboard-profile {
+  background: #111827;
+  border-color: #334155;
+}
+
+:root[data-theme="dark"] .dashboard-stat-card h3 {
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .dashboard-stat-card p {
+  color: #a1a1aa;
+}
+
+:root[data-theme="dark"] .profile-detail-item strong {
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .profile-heading {
+  border-color: #334155;
+}
+
+:root[data-theme="dark"] .dashboard-footer {
+  border-color: #334155;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 760px) {
+
+  .student-dashboard-header {
+    padding: 0 20px;
+    min-height: 70px;
   }
 
-  .dashboard-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
+  .dashboard-brand {
+    font-size: 17px;
+  }
+
+  .dashboard-container {
+    width: calc(100% - 40px);
+    padding-top: 30px;
+  }
+
+  .dashboard-welcome {
+    min-height: 190px;
+    padding: 28px 23px;
+    margin-bottom: 45px;
+  }
+
+  .dashboard-welcome-decoration {
+    font-size: 75px;
+  }
+
+  .dashboard-section-heading h2,
+  .profile-heading h2 {
+    font-size: 28px;
   }
 
   .dashboard-stats {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
+
+  .profile-details {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .dashboard-profile {
+    padding: 22px;
+  }
+
+  .dashboard-footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .dashboard-brand {
+    font-size: 14px;
+  }
+
+  .dashboard-brand small {
+    font-size: 5px;
+  }
+
+  .dashboard-brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .dashboard-back-button {
+    font-size: 9px;
+    padding: 0 9px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-welcome-decoration {
+    font-size: 55px;
+  }
+
+  .dashboard-stat-card {
+    padding: 21px;
+  }
+
 }
