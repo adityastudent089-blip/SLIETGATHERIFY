@@ -77,11 +77,11 @@ function EventModal({ event, onClose, onRegister }) {
 }
 
 function App() {
-  const [showStudentDashboard, setShowStudentDashboard] = useState(false)
-  // Dark mode state
-  const [darkMode, setDarkMode] = useState(() => {
-  return localStorage.getItem('theme') === 'dark';
-});
+ const [showStudentDashboard, setShowStudentDashboard] = useState(false)
+
+const [darkMode, setDarkMode] = useState(
+  () => localStorage.getItem('theme') === 'dark'
+)
 
 // Apply theme whenever darkMode changes
 useEffect(() => {
@@ -119,15 +119,14 @@ function toggleTheme() {
   function goTo(id) { setMobileMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }
   function submitHost(e) { e.preventDefault(); setHostSubmitted(true) }
 
-  // Show Student Dashboard when the button is clicked
-if (showStudentDashboard) {
+  if (showStudentDashboard) {
   return (
     <StudentDashboard
       savedCount={saved.length}
       registeredCount={registered.length}
       onBack={() => setShowStudentDashboard(false)}
     />
-  );
+  )
 }
 
 return (
