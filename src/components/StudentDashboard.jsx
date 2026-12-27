@@ -1,14 +1,29 @@
 import React from 'react'
 import './StudentDashboard.css'
 
-function StudentDashboard({ savedCount = 0, registeredCount = 0, onBack }) {
+ function StudentDashboard({
+  savedCount = 0,
+  registeredCount = 0,
+  onBack,
+  darkMode,
+  onToggleTheme
+}) {
   return (
     <div className="student-dashboard">
 
       <header className="dashboard-header">
-        <h1>Student Dashboard</h1>
-        <button onClick={onBack}>Back to Home</button>
-      </header>
+  <h1>Student Dashboard</h1>
+
+  <div className="dashboard-actions">
+    <button className="dashboard-theme-btn" onClick={onToggleTheme}>
+      {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+    </button>
+
+    <button onClick={onBack}>
+      ← Back to Home
+    </button>
+  </div>
+</header>
 
       <section className="dashboard-welcome">
         <h2>Welcome Back, Student! 👋</h2>

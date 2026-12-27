@@ -100,3 +100,60 @@
     grid-template-columns: 1fr;
   }
 }
+/* Dashboard action buttons */
+
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-theme-btn {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.dashboard-theme-btn:hover {
+  background: #cbd5e1 !important;
+}
+
+/* DARK MODE */
+
+:root[data-theme="dark"] .student-dashboard {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .dashboard-profile {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .stat-card h3,
+:root[data-theme="dark"] .dashboard-profile p {
+  color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .dashboard-header h1,
+:root[data-theme="dark"] .dashboard-profile h2 {
+  color: #f8fafc;
+}
+
+:root[data-theme="dark"] .dashboard-theme-btn {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] .dashboard-theme-btn:hover {
+  background: #475569 !important;
+}
+
+/* Responsive buttons */
+
+@media (max-width: 600px) {
+  .dashboard-actions {
+    flex-wrap: wrap;
+  }
+}

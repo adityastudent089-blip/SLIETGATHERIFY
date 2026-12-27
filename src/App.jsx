@@ -106,7 +106,7 @@ function toggleTheme() {
   const [showHostForm, setShowHostForm] = useState(false)
   const [hostSubmitted, setHostSubmitted] = useState(false)
   const [hostForm, setHostForm] = useState({ name: '', email: '', title: '', category: 'College fests' })
-  const [registered, setRegistered] = useState([])
+  const [registered, setRegistered] = useState([]) 
   const filteredEvents = useMemo(() => events.filter((event) => {
     const matchesCategory = activeCategory === 'All events' || event.type === activeCategory
     const query = search.trim().toLowerCase()
@@ -125,6 +125,8 @@ function toggleTheme() {
       savedCount={saved.length}
       registeredCount={registered.length}
       onBack={() => setShowStudentDashboard(false)}
+      darkMode={darkMode}
+      onToggleTheme={toggleTheme}
     />
   )
 }
